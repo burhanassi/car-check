@@ -221,22 +221,23 @@ export class App {
 
   private renderShell(): void {
     clear(this.root);
-    this.bannerEl = el('div', {});
+    this.bannerEl = el('div', { class: 'banners' });
     this.headEl = el('header', { class: 'app-head' });
+    const top = el('div', { class: 'topbars' }, [this.bannerEl, this.headEl]);
     this.mainEl = el('main', {});
     const tabs = el('nav', { class: 'tabs' }, [
-      this.tabBtn('dash', 'اللوحة'),
-      this.tabBtn('dtc', 'الأعطال'),
-      this.tabBtn('trips', 'الرحلات'),
-      this.tabBtn('settings', 'الإعدادات'),
-      this.tabBtn('diag', 'التشخيص'),
+      this.tabBtn('dash', 'اللوحة', '📊'),
+      this.tabBtn('dtc', 'الأعطال', '⚠️'),
+      this.tabBtn('trips', 'الرحلات', '🛣️'),
+      this.tabBtn('settings', 'الإعدادات', '⚙️'),
+      this.tabBtn('diag', 'التشخيص', '🩺'),
     ]);
-    this.root.append(this.bannerEl, this.headEl, this.mainEl, tabs);
+    this.root.append(top, this.mainEl, tabs);
     this.renderBanner();
     this.renderHead();
   }
 
-  private tabBtn(tab: Tab, label: string): HTMLButtonElement {
+  private tabBtn(tab: Tab, label: string, icon: string): HTMLButtonElement {
     return el(
       'button',
       {
@@ -247,7 +248,7 @@ export class App {
           this.renderActive();
         },
       },
-      [label],
+      [el('span', { class: 'ico' }, [icon]), el('span', { class: 'lbl' }, [label])],
     );
   }
 
@@ -371,16 +372,14 @@ export class App {
       ]),
     );
     if (this.tripId !== null) {
-      m.append(el('div', { class: 'note' }, ['● يجري تسجيل الرحلة الآن…']));
+      m.append(el('div', { class: 'note pulse' }, ['● يجري تسجيل الرحلة الآن…']));
     }
 
     // رقم الهيكل (مخفي جزئيًا)
     m.append(
       el('div', { class: 'box' }, [
         el('h2', {}, ['رقم الهيكل (VIN)']),
-        el('div', { style: 'font-size:22px;font-family:monospace;direction:ltr;text-align:left' }, [
-          this.vin ? maskVin(this.vin) : '-',
-        ]),
+        el('div', { class: 'vin-value' }, [this.vin ? maskVin(this.vin) : '-']),
         el('p', { class: 'muted' }, ['مخفي جزئيًا لحمايتك.']),
       ]),
     );
