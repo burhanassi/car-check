@@ -1,0 +1,20 @@
+{
+  "name": "carcheck",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PWA عربية لقراءة بيانات OBD2 (للقراءة فقط) عبر ELM327/Web Bluetooth",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/web-bluetooth": "^0.0.20",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.4"
+  }
+}
